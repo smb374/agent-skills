@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -269,6 +270,21 @@ class FillCliTest(unittest.TestCase):
     def test_fields_with_no_escape_usage(self):
         result = self.fill("--fields", "--no-escape", self.template("{{a}}"), self.out)
         self.assertEqual(result.returncode, 2)
+
+    def test_tmpdir_prints_os_temp_dir(self):
+        # The skills get <tmp> from fill, not from inline Python.
+        result = subprocess.run(
+            [sys.executable, str(FILL), "--tmpdir"],
+            check=False,
+            capture_output=True,
+            text=True,
+            env={**os.environ, "TMPDIR": str(self.dir)},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, f"{self.dir}\n")
+
+    def test_tmpdir_with_paths_usage(self):
+        self.assertEqual(self.fill("--tmpdir", self.out).returncode, 2)
 
     def test_nested_partial(self):
         self.template("[{{> b.md}}]", "a.md")

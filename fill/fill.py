@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
@@ -408,13 +409,20 @@ def main(argv=None):
         allow_abbrev=False,
         usage=(
             "fill [--no-escape] <template> <values.json> <out-file>\n"
-            "       fill --fields <template> <out-file>"
+            "       fill --fields <template> <out-file>\n"
+            "       fill --tmpdir"
         ),
     )
     parser.add_argument("--no-escape", action="store_true")
     parser.add_argument("--fields", action="store_true")
+    parser.add_argument("--tmpdir", action="store_true")
     parser.add_argument("paths", nargs="*")
     args = parser.parse_args(argv)
+    if args.tmpdir:
+        if args.fields or args.no_escape or args.paths:
+            parser.error("--tmpdir takes no other arguments")
+        print(tempfile.gettempdir())
+        return 0
     if args.fields and args.no_escape:
         parser.error("--fields cannot be used with --no-escape")
     if len(args.paths) != (2 if args.fields else 3):

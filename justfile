@@ -29,7 +29,7 @@ check:
     nixfmt --check flake.nix
     just test
     d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT && ./install.sh --src . --dir "$d" --no-vendor && for s in "$d"/*/; do python3 skills/skill-writer/scripts/quick_validate.py "$s" || exit 1; done
-    ! grep -rnF --exclude=portability.md --exclude=PROVENANCE.md -e 'Skill tool' -e 'setup-matt-pocock-skills' -e '${CLAUDE_SKILL_DIR}' -e '$ARGUMENTS' skills/
+    ! grep -rnF --exclude=portability.md --exclude=PROVENANCE.md -e 'Skill tool' -e 'setup-matt-pocock-skills' -e '${CLAUDE_SKILL_DIR}' -e '$ARGUMENTS' -e 'python3 -c' skills/
 
 # Copy the skills of this repo, then add the vendor skills. Pass install.sh flags, for example `--dir DIR --no-vendor`.
 install *args:

@@ -32,3 +32,4 @@
 
 - Remove the levels: the `Levels:` sentence in `description`, `argument-hint`, the session and level-switch line, and the Levels table.
 - Change the shortcut marker from `shortcut: <the limit>, <when to upgrade>` to `shortcut: <limit>, <upgrade path>`, as in the Pi config fork.
+- Change "grep every caller" to "find every caller", because some setups deny `grep` in favor of other search tools (issue #16).

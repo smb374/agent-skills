@@ -12,4 +12,4 @@ The job:
 1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
 2. Write the findings to a single Markdown file, citing each claim's source.
 3. Save it to the place that the user names, in the repo or outside it. When the user names no place, use the place where the repo already keeps such notes. When the repo has no such place, use `docs/research/`. Tell the user the path.
-4. Name the file `YYYY-MM-DD-<topic-slug>.md`. The date is the retrieval date: get it with `date +%F`. The date tells a later reader how old the facts are.
+4. Name the file `YYYY-MM-DD-<topic-slug>.md`. The date is the retrieval date: use the date that the caller gives. When the caller gives no date, get it with `date +%F`. The date tells a later reader how old the facts are.

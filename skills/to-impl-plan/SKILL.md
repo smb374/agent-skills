@@ -56,7 +56,7 @@ Completion criterion: the user or the flow confirmed the stages, the seams, and 
 
 ### 4. Write the plan
 
-1. Name the plan `plan-<ticket-id>`. `<ticket-id>` is the ID of the tracker: the local `NN` or the issue number. Write all files to the temporary directory of the OS, not to the workspace. Get its path `<tmp>` with `python3 -c "import tempfile; print(tempfile.gettempdir())"`. This command reads `TMPDIR`, `TEMP`, and `TMP`, so do not pick a directory yourself.
+1. Name the plan `plan-<ticket-id>`. `<ticket-id>` is the ID of the tracker: the local `NN` or the issue number. Write all files to the temporary directory of the OS, not to the workspace. Get its path `<tmp>` with `<skill>/scripts/fill.py --tmpdir`. This command reads `TMPDIR`, `TEMP`, and `TMP`, so do not pick a directory yourself.
 2. Run `<skill>/scripts/fill.py --fields <skill>/assets/plan.md <tmp>/<name>.values.json`. It writes a values file with each key set to `null`. It prints each key with its type and a hint.
 3. Replace each `null` in the values file. Use a non-empty string for a `string`, and an array of non-empty strings for a `list`. Use `[]` only when the template prints `None` for an empty list.
 4. Write each item of `stages` in the shape of **Stage shape** below.
