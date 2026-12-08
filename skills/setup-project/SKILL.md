@@ -33,6 +33,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
 - The project commands: `justfile`, `Makefile`, the `scripts` of `package.json`, and the tasks of `pyproject.toml`, `Cargo.toml`, or `flake.nix`. Find the commands to format, lint, test, and check.
 - `CONTRIBUTING.md`: does it exist? Does it already state a commit or branch convention?
+- The default branch: `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` on GitHub. Otherwise `git symbolic-ref --short refs/remotes/origin/HEAD`, without the `origin/` prefix. With no remote, use `git symbolic-ref --short HEAD`, and confirm it with the user.
 - Git hooks: `.pre-commit-config.yaml`, `.husky/`, `lefthook.yml`, `.lefthook.yml`, a commitlint config (`commitlint.config.*`, `.commitlintrc*`), and `git config core.hooksPath`.
 - `command -v pre-commit`: is pre-commit on the `PATH`?
 
@@ -159,7 +160,7 @@ For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch us
 gh label create <label> --color <color> --description "<description>"
 ```
 
-**CONTRIBUTING.md:** add the sections of [contributing.md](./contributing.md). When `CONTRIBUTING.md` exists, update its matching sections in place, and keep the other sections. In local mode, leave out the issue footer paragraph, the list of footers, and the sentence about commits with no footer.
+**CONTRIBUTING.md:** add the sections of [contributing.md](./contributing.md). When `CONTRIBUTING.md` exists, update its matching sections in place, and keep the other sections. Replace `<default-branch>` with the default branch from step 1. In local mode, leave out the issue footer paragraph, the list of footers, and the sentence about commits with no footer.
 
 **.gitignore (local mode only):** add `.scratch/` to `.gitignore`. Create the file if it does not exist.
 

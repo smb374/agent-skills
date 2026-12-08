@@ -43,6 +43,8 @@
 | add the otnes issue types: `type:*` labels, title prefixes, hierarchy, and `[WF]` for Wayfinder children | the user's choice, from smb374/otnes | adopted |
 | make the otnes-only text general: the `type:bug` meaning, the `type:ticket` description, and "Not a Bug" | otnes names test ROMs, `/implement`, and `just verify` | adopted |
 | create each label with the otnes color and description, and do not change a label that exists | the user's choice | adopted |
+| find the default branch, and write it in the Branches section of `CONTRIBUTING.md` | #17. `code-review` skips comments when the base is not the default branch (#15) | adopted |
+| GitHub tracker: pass each body with `--body-file`, and put the title in single quotes | #17. Bash runs the backticks of a Markdown body in `--body "..."` | adopted |
 
 ## Coverage and gaps
 
@@ -62,6 +64,7 @@
 - Always write `AGENTS.md`. Add a `### Commits` sub-block to `## Agent skills`.
 - Create the triage and `wayfinder:*` labels on GitHub.
 - Add the templates `contributing.md` and `pre-commit-config.yaml`.
+- Find the default branch, and write it in `CONTRIBUTING.md`. Pass GitHub issue bodies with `--body-file`.
 - Remove the `/improve-codebase-architecture` mention from `domain.md`.
 - Add the `issue-types.md` template and the `### Issue types` sub-block. Map the `bug` and `enhancement` categories to `type:bug` and `type:feature` in `triage-labels.md`. Set the title prefix and the `type:*` label in `issue-tracker-github.md`, and `[WF]` for Wayfinder children.
 - Create the `type:*`, triage, and `wayfinder:*` labels with a color and a description.

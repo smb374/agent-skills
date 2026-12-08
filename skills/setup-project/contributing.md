@@ -11,6 +11,8 @@ Refer to the issue in the commit footer:
 
 ## Branches
 
+The default branch is `<default-branch>`. Branch from it, and open each pull request against it.
+
 Name a branch `<type>/<issue>-<slug>`, for example `feat/123-add-login`. `<type>` is a Conventional Commits type.
 
 ## Git hooks
