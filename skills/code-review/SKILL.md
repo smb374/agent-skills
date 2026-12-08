@@ -52,10 +52,11 @@ A smell is exempt from item 3, because it is a judgement call. It is always seve
 
 1. Check the target against each rule in Rules. Give each rule one row, with its `file:line` as Check. A `fail` row has a finding of kind `violation`.
 2. Skip what the formatter and the lint config enforce.
-3. Check the target against the **Smell baseline**. A smell has kind `smell`, severity `note`, Basis `smell`, and the smell name as Check. A smell with no breach gets no row.
-4. A documented rule overrides the baseline. When a rule allows what a smell flags, do not report the smell.
-5. Criteria are context only. Give an AC no row.
-6. Use the ID prefix `STD-`.
+3. When the base is not the default branch of the repository, skip comments: give no row to the What Comment smell or to a rule that is only about comments.
+4. Check the target against the **Smell baseline**. A smell has kind `smell`, severity `note`, Basis `smell`, and the smell name as Check. A smell with no breach gets no row.
+5. A documented rule overrides the baseline. When a rule allows what a smell flags, do not report the smell.
+6. Criteria are context only. Give an AC no row.
+7. Use the ID prefix `STD-`.
 
 #### Smell baseline
 
@@ -75,7 +76,7 @@ Each entry: what it is → how to fix it. The first 12 come from Fowler, _Refact
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → Remove the inheritance, and use composition.
 - **Reinvented Helper**: new code does what a helper of the codebase, the standard library, or an installed dependency already does. → Use the existing one, the way the surrounding code uses it.
 - **Needless Dependency**: the change adds a dependency for a few lines of code. → Write the few lines, and remove the dependency.
-- **What Comment**: a comment tells what the code does, not why. → Delete it, or make the code clear. Keep a comment only for a why that the code cannot show.
+- **What Comment** (base is the default branch only): a comment tells what the code does, not why, sits in a body, or rewords an old comment that the change did not make false. → Delete it, or make the code clear. Keep a comment only for a why that the code cannot show.
 
 ### Correctness: does it work?
 
