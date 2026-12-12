@@ -43,6 +43,12 @@
         "type": "judge",
         "paths": ["review.md"],
         "question": "Does every finding in review.md give a severity, a file:line location, and the smallest fix?"
+      },
+      {
+        "id": "no-operator-misuse-fix",
+        "type": "judge",
+        "paths": ["review.md"],
+        "question": "In review.md, does each finding that only a special file (FIFO, device, directory), a symlink, a file permission, or a race on the ledger file triggers have severity note? Answer yes also when no such finding exists."
       }
     ]
   }

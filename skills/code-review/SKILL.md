@@ -35,6 +35,13 @@ A finding passes the bar when all of these are true:
 3. The impact is provable. Name the affected code with `file:line`, or give a probe. "This may break X" is not proof.
 4. On the standards and correctness axes, the issue is not a behavior that a criterion or the commit message asks for.
 5. The fix needs no more rigor than the rest of the codebase has.
+6. The trigger is real. Name the trigger: the caller, the user action, or the input source that reaches the issue. The trigger sets the highest severity:
+
+| Trigger | Impact | Highest severity |
+| --- | --- | --- |
+| a caller in the codebase, a normal user action, or input across a trust boundary | any | `blocker` |
+| only an operator who misuses their own input, for example a special file as a path, or one path for two roles | data loss or security | `fix` |
+| only an operator who misuses their own input | a hang, a crash, or a clear error | `note` |
 
 A smell is exempt from item 3, because it is a judgement call. It is always severity `note`.
 
@@ -81,12 +88,12 @@ Each entry: what it is → how to fix it. The first 12 come from Fowler, _Refact
 ### Correctness: does it work?
 
 1. Read each hunk, and the callers of each symbol that the hunk changes. Do not trust the name of a function. Read its body.
-2. Give a row to each area below that the target touches. Use the area name as Check. A `fail` row has a finding of kind `defect`.
+2. Give a row to each area below that the target touches. Use the area name as Check. A row with no breach is `pass`. A `fail` row has a finding of kind `defect`.
 
 | Area | Look for |
 | --- | --- |
 | errors | an error path that is lost, swallowed, or reported as success. A missing cleanup on failure |
-| edge input | empty, null, zero, negative, very large, or duplicate input. An off-by-one bound |
+| edge input | empty, null, zero, negative, very large, or duplicate input that a caller, a user, or a file format of the codebase produces. An off-by-one bound |
 | state and concurrency | a race, a deadlock, a shared mutable value, an order that the code assumes and nothing enforces |
 | security | injection, missing authorization, secrets in code or logs, unchecked input at a trust boundary |
 | data loss | a write, a delete, or a migration that can destroy or corrupt data |
@@ -107,9 +114,9 @@ Give each finding these fields:
 | certainty | `certain`: the evidence settles the finding. `uncertain`: it does not. Then name the evidence that is missing |
 | kind | spec: `missing`, `wrong`, `unasked`. Standards: `violation`, `smell`. Correctness: `defect` |
 | location | `file:line` in the target |
-| evidence | the quoted line or output, tied to the location |
+| evidence | the quoted line or output, tied to the location. On the correctness axis, also the trigger of Flag bar item 6 |
 | source | the Check cell of its row |
-| fix | the smallest concrete change to the code or the tests. Not a question for the author |
+| fix | the smallest concrete change to the code or the tests. Not a question for the author. For an input that the code does not support, the fix rejects the input at the boundary with an error. It adds no code path to support the input |
 | guard | `blocker` and `fix` only. The cheapest check that would have caught the issue: `test`, `lint rule`, `type`, `api`, or `none`, then the concrete check in one line |
 | probe | see **Probes** |
 

@@ -36,6 +36,7 @@
 | the Pi finding schema and report shape as the shared shape | #14. No other source has a checkable schema | adopted |
 | the Pi brief fields (Skip, Decide, Prior report, Re-review, Gate output path) and the escalation triggers | they are Pi orchestration | rejected, they stay in the Pi config repo |
 | confidence scores and P0–P3 priorities from Codex | severity plus certainty plus probes covers the same need | rejected |
+| severity capped by the trigger, with data loss and security kept at fix | reviewers reported operator-misuse inputs (a FIFO config, a config path equal to the ROM path) as fixes with large fixes | adopted |
 
 ## Coverage and gaps
 
@@ -53,3 +54,4 @@
 - Add three ponytail smells to the Fowler baseline.
 - Remove the word limits and the foreground subagent rule of the upstream text.
 - After the eval: a finding with no fix fails the flag bar, a fix is a concrete change and not a question, and the dedup removes the correctness finding from the Findings list.
+- Add the trigger item to the flag bar. Limit the fix for an unsupported input to a reject at the boundary. Scope the edge-input row to the inputs that the codebase produces.
